@@ -44,7 +44,9 @@ func Run(parent context.Context) (result error) {
 	if err != nil {
 		return err
 	}
-	defer func() { result = errors.Join(result, observability.Shutdown(parent)) }()
+	defer func() {
+		result = errors.Join(result, observability.Shutdown(parent))
+	}()
 	settings.Database.TracerProvider = observability.Provider
 	logger := logging.New(os.Stdout, observability.Service, slog.LevelInfo)
 	ctx, stop := lifecycle.Notify(parent)
@@ -56,7 +58,9 @@ func Run(parent context.Context) (result error) {
 	if err != nil {
 		return err
 	}
-	defer func() { result = errors.Join(result, database.Close()) }()
+	defer func() {
+		result = errors.Join(result, database.Close())
+	}()
 	if err := observability.Metrics.Database(database, "shop"); err != nil {
 		return err
 	}
